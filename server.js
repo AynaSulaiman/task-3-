@@ -69,6 +69,16 @@ app.get(''/dashboard'', authMiddleware, (req, res) => {
   res.send(`Welcome ${req.session.user}`);
 });
 
+app.get(''/logout'', (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).send(''Could not logout'');
+    }
+
+    return res.send(''Logout successful'');
+  });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
