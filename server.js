@@ -4,6 +4,7 @@ const express = require(''express'');
 const session = require(''express-session'');
 const connectDB = require(''./config/db'');
 const User = require(''./classes/User'');
+const authMiddleware = require(''./middleware/auth'');
 
 const app = express();
 
@@ -62,6 +63,10 @@ app.post(''/login'', async (req, res) => {
   } catch (error) {
     return res.status(401).send(error.message);
   }
+});
+
+app.get(''/dashboard'', authMiddleware, (req, res) => {
+  res.send(`Welcome ${req.session.user}`);
 });
 
 const PORT = process.env.PORT || 3000;
