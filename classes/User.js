@@ -20,6 +20,16 @@ class User {
     await newUser.save();
     return ''User registered successfully'';
   }
+
+  async login() {
+    const user = await UserModel.findOne({ username: this.username, password: this.password });
+
+    if (!user) {
+      throw new Error(''Invalid username or password'');
+    }
+
+    return user;
+  }
 }
 
 module.exports = User;
